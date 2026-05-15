@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["passenger", "driver", "admin"] },
+        "language": { "type": "string", "enum": ["en", "kn"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "phone", "role"]
+    },
+    "Bus": {
+      "title": "Bus",
+      "description": "Bus tracking and seat information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "busNumber": { "type": "string" },
+        "routeId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "inactive", "delayed"] },
+        "occupancy": { "type": "string", "enum": ["low", "medium", "high"] },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "driverId": { "type": "string" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "busNumber", "routeId", "status"]
+    },
+    "Route": {
+      "title": "Route",
+      "description": "Bus route details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "stops": { "type": "array" },
+        "fare": { "type": "number" },
+        "type": { "type": "string", "enum": ["government", "private"] }
+      },
+      "required": ["id", "from", "to", "fare"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Ticket booking records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "busId": { "type": "string" },
+        "seatNumber": { "type": "string" },
+        "qrCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["confirmed", "cancelled"] },
+        "paymentId": { "type": "string" },
+        "bookedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "busId", "seatNumber"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "User accounts"
+    },
+    "buses": {
+      "schema": "Bus",
+      "description": "Bus real-time data"
+    },
+    "routes": {
+      "schema": "Route",
+      "description": "Predefined bus routes"
+    },
+    "bookings": {
+      "schema": "Booking",
+      "description": "Passenger ticket bookings"
+    }
+  }
+}

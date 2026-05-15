@@ -1,0 +1,6 @@
+{
+  "name": "Namma Yatri Village Bus",
+  "description": "A modern rural transportation app for Karnataka villages. Track, book, and manage village bus travels with real-time GPS and Kannada support.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
